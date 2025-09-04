@@ -1,0 +1,9 @@
+fastapi[standard]
+python-dotenv
+httpx
+google-generativeai
+qdrant-client[qdrant]
+sentence-transformers
+python-docx
+pymupdf
+
