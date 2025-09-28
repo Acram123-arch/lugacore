@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException,status, Request, UploadFile,Form
+"""from fastapi import APIRouter, HTTPException,status, Request, UploadFile,Form
 from fastapi.responses import Response
 from ..services.gemini_service import ask_gemini, GeminiService
 from . import schemas
@@ -73,4 +73,4 @@ async def query_document(
         answer = gemini.generate_answer(context=context, question=question)
         return schemas.Answer(answer=answer)
     except Exception as e:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))"""

@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+"""from pydantic import BaseModel
 
 
 class Prompt(BaseModel):
@@ -15,4 +15,4 @@ class SearchResult(BaseModel):
     payload:dict
 
 class SearchResults(BaseModel):
-    results:list[SearchResult]
+    results:list[SearchResult]"""

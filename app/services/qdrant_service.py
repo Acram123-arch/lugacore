@@ -1,4 +1,4 @@
-from qdrant_client import QdrantClient
+"""from qdrant_client import QdrantClient
 from qdrant_client.http import models as rest
 from typing import List, Optional
 from qdrant_client.http.models import PointStruct
@@ -73,4 +73,4 @@ class QdrantService:
             query_filter=query_filter,
             with_payload=True
         ).points
-        return results
+        return results"""

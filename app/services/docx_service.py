@@ -21,11 +21,10 @@ def chunk_text(text:str, max_tokens:int = 250)-> List[str]:
         if current_tokens + approx_tokens > max_tokens and current_chunk:
             chunks.append(current_chunk.strip())
             current_chunk = sentence + " "
-            current_token  = approx_tokens
+            current_tokens = approx_tokens
         else:
             current_chunk +=  sentence + " "
             current_tokens += approx_tokens
     if current_chunk:
         chunks.append(current_chunk.strip())
     return chunks
-

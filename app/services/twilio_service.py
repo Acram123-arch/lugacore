@@ -1,4 +1,4 @@
-import os
+"""import os
 from dotenv import load_dotenv
 from twilio.rest import Client
 
@@ -18,3 +18,4 @@ def send_whatsapp_message(to: str, message: str):
         to=f"whatsapp:{to}"
     )
 
+"""

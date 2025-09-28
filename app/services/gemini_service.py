@@ -1,4 +1,4 @@
-import os
+"""import os
 import google.generativeai as genai
 import asyncio
 from typing import List
@@ -43,11 +43,10 @@ class GeminiService:
             embeddings.append(embedding)
         return embeddings
 
-    """return [genai.embed_content(model=self.embedding_model,content=chunk,output_dimensionality=768)["embedding"]for chunk in chunks]"""
-    """def _embed_single(self, text:str)->List[float]:
-        pass"""
+
     def generate_answer(self, context:str, question:str)->str:
         prompt =  (f"You are an expert in Ugandan Physics teacher helping competence based curriculum students. "
                    f"Explain clearly with examples relevant in Uganda using the following context   to answer:\n\n {context} \n\nQuestion:{question}")
         response =  genai.GenerativeModel(self.model).generate_content(prompt)
         return response.text.strip()
+"""
