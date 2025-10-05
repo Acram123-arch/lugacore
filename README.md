@@ -1,25 +1,31 @@
-**RAGify**
+<h1 align="center">RAGify</h1>
+[![License:
+
+MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
 Quickly build document-powered chatbots and Q&A apps. Designed for local knowledge bases.
+---
+<h2>Features</h2>
 
-**Features**
 * Basic text retrieval + LLM generation.
 * works with **Qdrant** for vector storage.
 * Flexible **metadata** support via kwargs(optional).
 * Easy-to-use API for *upserting documents* and *querying*.
 * Designed to **expand to multimodal and agentic workflows** in future versions
+---
+## **Project Status**
 
-**Project Status**
 ````
-   This SDK is currently in early development (naive version).
+This SDK is currently in early development (naive version).
 
-   core modules are functional, but the API design and architecture are evolving.
+core modules are functional, but the API design and architecture are evolving.
    
-   Feedback is welcome
+Feedback is welcome
 ````
-**Quick Start**
-1. loading documents
+---
+## **Quick Start**
+### 1. Loading documents
     
 ````python
 from ragify.loaders.docload import DocumentLoader
@@ -27,14 +33,14 @@ from ragify.loaders.docload import DocumentLoader
 doc = DocumentLoader(filepath_or_buffer='C:/bot/ragify/tests/fixtures/sample.docx')
 texts = doc.extract_text_from_document()
 ````
-2. Generate chunks from text
+### 2. Generate chunks from text
 ````python
 from ragify.splitter.chunker import GenerateChunks
       
 chunk = GenerateChunks(model='gemini-2.5-flash', text=texts)
 chunks = chunk.get_chunks(chunk_size=200, chunk_overlap=20)
 ````
-3. Embedding chunks
+### 3. Embedding chunks
 ````python
 from ragify.embedings.embedding import GeminiEmbedder
 
@@ -42,14 +48,14 @@ embedder = GeminiEmbedder(embedding_model='gemini-embedding-001', vector_size=76
                                    gemini_api_key=GEMINI_API_KEY)
 embeds = embedder.get_embeddings(chunks=chunks,batch_size=5)**
 ````
-4. Store embeddings
+### 4. Store embeddings
 ````python
 from ragify.store.retriever import Retriever
 
 store = Retriever(url=QDRANT_URL,api_key=QDRANT_API_KEY,collection_name='test_collection')
 store.upsert_vectors(vectors=embeds,chunks=chunks, batch_size=5)
 ````
-5. Query documents
+### 5. Query documents
 ````python
 from ragify.chat.prompt import AskGemini
 
@@ -60,7 +66,8 @@ result = store.search(query_vector=points,limit=20)
 context = '\n'.join(hit.payload['text'] for hit in result)
 answer = chat.generate_answer(context=context,question=user_input)
 ````
-**Metadata (Optional)**
+---
+### **Metadata (Optional)**
 
 You can pass arbitrary kwargs for metadata during upsert/search:
 ````python
@@ -68,18 +75,17 @@ store.upsert_vectors(vectors=embeds, chunks=chunks, batch_size=5, source="Refrac
 result = store.search(query_vectors=points, limit=20, subject="physics")
 ````
 * Useful for filtering vectors from vector database.
+---
+## **Planed Features**
 
-**Planed Features**
 * Semantic and recursive chunking & re-ranking.
 * Multimodal support (images,audio, video).
 * Agentic pipelines
 * Open source community contributions.
-
-**Contributing**
+---
+## **Contributing**
 
    This project is currently closed to external contributions.
 
    Feel free to open an issue for bug reports or feature requests.
 
-**License**
-MIT License
