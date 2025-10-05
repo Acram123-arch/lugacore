@@ -1,11 +1,11 @@
 <h1 align="center">RAGify</h1>
 [![License:
 
-MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
 
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
 Quickly build document-powered chatbots and Q&A apps. Designed for local knowledge bases.
----
+
 <h2>Features</h2>
 
 * Basic text retrieval + LLM generation.
@@ -13,9 +13,8 @@ Quickly build document-powered chatbots and Q&A apps. Designed for local knowled
 * Flexible **metadata** support via kwargs(optional).
 * Easy-to-use API for *upserting documents* and *querying*.
 * Designed to **expand to multimodal and agentic workflows** in future versions
----
-## **Project Status**
 
+## **Project Status**
 ````
 This SDK is currently in early development (naive version).
 
@@ -23,7 +22,6 @@ core modules are functional, but the API design and architecture are evolving.
    
 Feedback is welcome
 ````
----
 ## **Quick Start**
 ### 1. Loading documents
     
@@ -66,7 +64,7 @@ result = store.search(query_vector=points,limit=20)
 context = '\n'.join(hit.payload['text'] for hit in result)
 answer = chat.generate_answer(context=context,question=user_input)
 ````
----
+
 ### **Metadata (Optional)**
 
 You can pass arbitrary kwargs for metadata during upsert/search:
@@ -75,14 +73,14 @@ store.upsert_vectors(vectors=embeds, chunks=chunks, batch_size=5, source="Refrac
 result = store.search(query_vectors=points, limit=20, subject="physics")
 ````
 * Useful for filtering vectors from vector database.
----
+
 ## **Planed Features**
 
 * Semantic and recursive chunking & re-ranking.
 * Multimodal support (images,audio, video).
 * Agentic pipelines
 * Open source community contributions.
----
+
 ## **Contributing**
 
    This project is currently closed to external contributions.
