@@ -21,11 +21,12 @@ Quickly build document-powered chatbots and Q&A apps. Designed for local knowled
 **Quick Start**
 1. loading documents
     
+         ```python
          from ragify.loaders.docload import DocumentLoader
          
          doc = DocumentLoader(filepath_or_buffer='C:/bot/ragify/tests/fixtures/sample.docx')
          texts = doc.extract_text_from_document()
-
+         ```
 2. Generate chunks from text
          
          from ragify.splitter.chunker import GenerateChunks
