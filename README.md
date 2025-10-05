@@ -11,61 +11,62 @@ Quickly build document-powered chatbots and Q&A apps. Designed for local knowled
 * Designed to **expand to multimodal and agentic workflows** in future versions
 
 **Project Status**
-
+````
    This SDK is currently in early development (naive version).
 
    core modules are functional, but the API design and architecture are evolving.
    
    Feedback is welcome
-
+````
 **Quick Start**
 1. loading documents
     
-         ```python
-         from ragify.loaders.docload import DocumentLoader
-         
-         doc = DocumentLoader(filepath_or_buffer='C:/bot/ragify/tests/fixtures/sample.docx')
-         texts = doc.extract_text_from_document()
-         ```
+````python
+from ragify.loaders.docload import DocumentLoader
+
+doc = DocumentLoader(filepath_or_buffer='C:/bot/ragify/tests/fixtures/sample.docx')
+texts = doc.extract_text_from_document()
+````
 2. Generate chunks from text
-         
-         from ragify.splitter.chunker import GenerateChunks
+````python
+from ragify.splitter.chunker import GenerateChunks
       
-         chunk = GenerateChunks(model='gemini-2.5-flash', text=texts)
-         chunks = chunk.get_chunks(chunk_size=200, chunk_overlap=20)
-
+chunk = GenerateChunks(model='gemini-2.5-flash', text=texts)
+chunks = chunk.get_chunks(chunk_size=200, chunk_overlap=20)
+````
 3. Embedding chunks
-   
-         from ragify.embedings.embedding import GeminiEmbedder
+````python
+from ragify.embedings.embedding import GeminiEmbedder
 
-         embedder = GeminiEmbedder(embedding_model='gemini-embedding-001', vector_size=768,
+embedder = GeminiEmbedder(embedding_model='gemini-embedding-001', vector_size=768,
                                    gemini_api_key=GEMINI_API_KEY)
-         embeds = embedder.get_embeddings(chunks=chunks,batch_size=5)**
-
+embeds = embedder.get_embeddings(chunks=chunks,batch_size=5)**
+````
 4. Store embeddings
+````python
+from ragify.store.retriever import Retriever
 
-         from ragify.store.retriever import Retriever
-      
-         store = Retriever(url=QDRANT_URL,api_key=QDRANT_API_KEY,collection_name='test_collection')
-         store.upsert_vectors(vectors=embeds,chunks=chunks, batch_size=5)
-
+store = Retriever(url=QDRANT_URL,api_key=QDRANT_API_KEY,collection_name='test_collection')
+store.upsert_vectors(vectors=embeds,chunks=chunks, batch_size=5)
+````
 5. Query documents
-      
-            from ragify.chat.prompt import AskGemini
+````python
+from ragify.chat.prompt import AskGemini
 
-            chat = AskGemini(model='gemini-2.5-flash')
-            question = 'what happens to light in water'
-            points = embedder.get_query_vector(question=question)
-            result = store.search(query_vector=points,limit=20)
-            context = '\n'.join(hit.payload['text'] for hit in result)
-            answer = chat.generate_answer(context=context,question=user_input)
-
+chat = AskGemini(model='gemini-2.5-flash')
+question = 'what happens to light in water'
+points = embedder.get_query_vector(question=question)
+result = store.search(query_vector=points,limit=20)
+context = '\n'.join(hit.payload['text'] for hit in result)
+answer = chat.generate_answer(context=context,question=user_input)
+````
 **Metadata (Optional)**
 
 You can pass arbitrary kwargs for metadata during upsert/search:
-
-      store.upsert_vectors(vectors=embeds, chunks=chunks, batch_size=5, source="Refraction.pdf",subject="physics")
-      result = store.search(query_vectors=points, limit=20, subject="physics")
+````python
+store.upsert_vectors(vectors=embeds, chunks=chunks, batch_size=5, source="Refraction.pdf",subject="physics")
+result = store.search(query_vectors=points, limit=20, subject="physics")
+````
 * Useful for filtering vectors from vector database.
 
 **Planed Features**
