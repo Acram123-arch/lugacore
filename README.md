@@ -1,4 +1,5 @@
 <h1 align="center">RAGify</h1>
+
 [![License:MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
 
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
