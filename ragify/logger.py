@@ -8,7 +8,7 @@ logger.setLevel(level=logging.DEBUG)
 if not logger.handlers:
     # set the log format
     formatter = logging.Formatter(
-        fmt='%(name)s - %(levelname)s:\t\t%(message)s'
+        fmt='%(asctime)s | %(name)s - %(levelname)s:\t\t%(message)s'
     )
     #load to console
     console = logging.StreamHandler()

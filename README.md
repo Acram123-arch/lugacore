@@ -5,7 +5,7 @@
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
 Quickly build document-powered chatbots and Q&A apps. Designed for local knowledge bases.
 
-<h2>Features</h2>
+<h2>**Features**</h2>
 
 * Basic text retrieval + LLM generation.
 * works with **Qdrant** for vector storage.
@@ -23,38 +23,47 @@ Feedback is welcome
 ````
 ## **Quick Start**
 ### 1. Loading documents
-    
-````python
-from ragify.loaders.docload import DocumentLoader
 
-doc = DocumentLoader(filepath_or_buffer='C:/bot/ragify/tests/fixtures/sample.docx')
+````python
+from ragify.loaders import DocumentLoader
+
+doc = DocumentLoader(filepath_or_buffer='/tests/fixtures/sample.docx')
 texts = doc.extract_text_from_document()
 ````
 ### 2. Generate chunks from text
 ````python
-from ragify.splitter.chunker import GenerateChunks
+from ragify.splitter import GenerateChunks
       
 chunk = GenerateChunks(model='gemini-2.5-flash', text=texts)
 chunks = chunk.get_chunks(chunk_size=200, chunk_overlap=20)
 ````
 ### 3. Embedding chunks
 ````python
-from ragify.embedings.embedding import GeminiEmbedder
+from ragify.embedings import GeminiEmbedder
 
 embedder = GeminiEmbedder(embedding_model='gemini-embedding-001', vector_size=768,
                                    gemini_api_key=GEMINI_API_KEY)
-embeds = embedder.get_embeddings(chunks=chunks,batch_size=5)**
+embeds = embedder.get_embeddings(chunks=chunks,batch_size=5)
 ````
 ### 4. Store embeddings
 ````python
-from ragify.store.retriever import Retriever
+from ragify.store import Retriever
 
 store = Retriever(url=QDRANT_URL,api_key=QDRANT_API_KEY,collection_name='test_collection')
 store.upsert_vectors(vectors=embeds,chunks=chunks, batch_size=5)
 ````
 ### 5. Query documents
 ````python
-from ragify.chat.prompt import AskGemini
+from ragify import RAGify
+
+rag = RAGify()
+rag.load_document('/tests/fixtures/sample.docx')
+response = rag.ask(question="What happens to light in water?")
+print(response)
+
+
+# OR YOU CAN USE
+from ragify.chat import AskGemini
 
 chat = AskGemini(model='gemini-2.5-flash')
 question = 'what happens to light in water'

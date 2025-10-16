@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragify"
+version = "0.1.0"
+description = "A Naive RAG SDK using Gemini for embeddings, Qdrant for retrieval, and document loaders for building RAG piplines from scratch."
+readme = "README.md"
+authors = [
+    {name="Acram Kagimu",email="acramkagimu@gmail.com"}
+]
+license = {text="MIT"}
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai",
+    "qdrant-client",
+    "python-docx",
+    "pandas",
+    "python-dotenv",
+    "pytest",
+    "fastembed"
+
+]
+keywords = ["rag","retrieval-augmented-generation","gemini","qdrant","sdk","ai","nlp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12"
+]
+
+[project.urls]
+"Homepage" = 'https://github.com/Acram123-arch/ragify'
+"Bug Tracker" = "https://github.com/Acram123-arch/ragify/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ragify*"]
+exclude = ["tests*"]
