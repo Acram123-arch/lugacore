@@ -19,7 +19,8 @@ dependencies = [
     "pandas",
     "python-dotenv",
     "pytest",
-    "fastembed"
+    "fastembed",
+    "numpy"
 
 ]
 keywords = ["rag","retrieval-augmented-generation","gemini","qdrant","sdk","ai","nlp"]

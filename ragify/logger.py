@@ -1,7 +1,7 @@
 import logging
 
 # create logger
-logger = logging.getLogger(name="RAG_SDK")
+logger = logging.getLogger(name="RAGIFY")
 
 logger.setLevel(level=logging.DEBUG)
 
