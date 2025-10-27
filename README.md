@@ -1,15 +1,16 @@
 <h1 align="center">RAGify</h1>
 
 [![License:MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
-
+![Release Status](https://img.shields.io/badge/Release_Status-3--alpha-orange?style=for-the-badge)
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
 Quickly build document-powered chatbots and Q&A apps. Designed for local knowledge bases.
 
-<h2>**Features**</h2>
+<h2>Features</h2>
 
 * Basic text retrieval + LLM generation.
 * works with **Qdrant** for vector storage.
 * Flexible **metadata** support via kwargs(optional).
+* Semantic and recursive chunking and hybrid retrieval
 * Easy-to-use API for *upserting documents* and *querying*.
 * Designed to **expand to multimodal and agentic workflows** in future versions
 
@@ -84,7 +85,9 @@ result = store.search(query_vectors=points, limit=20, subject="physics")
 
 ## **Planed Features**
 
-* Semantic and recursive chunking & re-ranking.
+* Re-ranking.
+* Knowledge Graph
+* Caching layer
 * Multimodal support (images,audio, video).
 * Agentic pipelines
 * Open source community contributions.

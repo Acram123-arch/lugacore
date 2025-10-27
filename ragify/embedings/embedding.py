@@ -106,7 +106,7 @@ class GeminiEmbedder:
 
 
         """
-        batch = [[split['chunk'] for split in chunks[i:i + batch_size]] for i in range(0, len(chunks), batch_size)]
+        batch = [[split.get('chunk') for split in chunks[i:i + batch_size]] for i in range(0, len(chunks), batch_size)]
         sparse_embeddings_list = []
         for doc in batch:
             sparse = list(self.sparse_model.embed(documents=doc))

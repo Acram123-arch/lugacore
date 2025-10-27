@@ -8,7 +8,7 @@ from fastembed import SparseEmbedding,SparseTextEmbedding
 
 class Retriever:
     def __init__(self,
-                 *args,
+                 *args:str,
                  url: str,
                  api_key: str,
                  collection_name: str,
@@ -69,7 +69,7 @@ class Retriever:
             logger.error(f'{str(error)} - Payloads need to unique', exc_info=True)
 
     def upsert_vectors(self, vectors: list[list[float]], chunks: list[dict], batch_size: Optional[int] = None,
-                       sparse_vectors:list[SparseEmbedding]=None,**kwargs) -> None:
+                       sparse_vectors:list[SparseEmbedding]=None,**kwargs:str) -> None:
         """
         Store vector embeddings to the Qdrant collection.
         Args:
@@ -104,7 +104,7 @@ class Retriever:
         except Exception as error:
             logger.error(f'{str(error)} - Storing Vectors Failed', exc_info=True)
 
-    def search(self, query_vector: list[list[float]], limit: Optional[int] = 20, **kwargs) -> list[models.ScoredPoint]:
+    def search(self, query_vector: list[list[float]], limit: Optional[int] = 20, **kwargs:str) -> list[models.ScoredPoint]:
         """
         Retrieve stored embeddings with a query.
         Args:
@@ -126,6 +126,7 @@ class Retriever:
                 query=query_vector[0],
                 query_filter=query_filter,
                 with_payload=True,
+                using="dense",
                 limit=limit
             ).points
             scored_points.extend(result)
@@ -133,7 +134,7 @@ class Retriever:
             logger.error(f'{str(error)} - Querying database Failed', exc_info=True)
         return scored_points
 
-    def hybrid_search(self,query_vector:list[list[float]],query:str,limit:Optional[int]=20,**kwargs)->list[models.ScoredPoint]:
+    def hybrid_search(self,query_vector:list[list[float]],query:str,limit:Optional[int]=20,**kwargs:str)->list[models.ScoredPoint]:
         """
         Hybrid Retrieval of stored embeddings.
         Args:
@@ -164,7 +165,7 @@ class Retriever:
                     ),
                     models.Prefetch(
                         query=query_vector[0], # <-- dense vectors
-                        using='dense',
+                        using="dense",
                         limit=limit,
                         filter=query_filter,
                         )

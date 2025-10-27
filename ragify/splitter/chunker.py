@@ -50,7 +50,7 @@ class GenerateChunks:
             chunk_size: Number of tokens each chunk should contain.
             chunk_overlap: Estimate number of tokens that are cut from the sentence.
         Returns:
-            List of chunks
+            List of chunks with their source.
         """
         chunks = []
         if self.text.get('text'):
@@ -61,7 +61,7 @@ class GenerateChunks:
                 raise ValueError("Chunk_size must be greater than chunk_overlap")
             while start_index < len(words):
                 end_index = start_index + chunk_size
-                chunk = {'chunk': ' '.join(words[start_index:end_index]), 'metadata': self.text['metadata']}
+                chunk = {'chunk': ' '.join(words[start_index:end_index]), 'metadata': self.text.get('metadata')}
                 chunks.append(chunk)
                 start_index += (chunk_size - chunk_overlap)
         else:
@@ -70,7 +70,7 @@ class GenerateChunks:
         logger.info(f'Generated {len(chunks)} chunks from text')
         return chunks
 
-    def recursive_splitter(self, max_tokens: int = 1000, level=0, chunk: str = '') -> list:
+    def _recursive_splitter(self, max_tokens: int = 1000, level=0, chunk: str = '') -> list:
         """
         Recursively split chunks based on maximum token size.
         Args:
@@ -94,21 +94,21 @@ class GenerateChunks:
             new_chunks = []
             for chunk in chunks:
                 if GenerateChunks._approx_tokens(chunk) > max_tokens:
-                    new_chunks.extend(self.recursive_splitter(max_tokens=max_tokens, level=level + 1, chunk=chunk))
+                    new_chunks.extend(self._recursive_splitter(max_tokens=max_tokens, level=level + 1, chunk=chunk))
                 else:
                     new_chunks.append(chunk)
             return new_chunks
         else:
             return chunks
 
-    def semantic_chunking(self, chunks: list[str], max_tokens: int = 1000, sim_threshold: float = 0.70) -> list[str]:
+    def _semantic_chunking(self, chunks: list[str], max_tokens: int = 1000, sim_threshold: float = 0.70) -> list[dict]:
         """Merge chunks with semantic similarity.
         Args:
             chunks: List of strings to be merged.
             max_tokens: Maximum tokens for each chunk. Defaults to 1000.
             sim_threshold: Desired cosine similarity threshold. Defaults to 0.70.
         Returns:
-            List of merged chunks.
+            List of merged chunks with their source.
         """
         merge = []
         curr = chunks[0]
@@ -122,14 +122,27 @@ class GenerateChunks:
             combined_tkns = GenerateChunks._approx_tokens(curr) + GenerateChunks._approx_tokens(nxt_chunk)
             if combined_tkns <= max_tokens:
                 combined = f'{curr.strip()} {nxt_chunk.strip()}'
-                # merge only if both conditions are met
+                # merge only if the condition is met
                 if sim >= sim_threshold:
                     curr = combined
                 else:
-                    merge.append(curr)
+                    merge.append({'chunk': curr, 'metadata': self.text.get('metadata')})
                     curr = nxt_chunk
             else:
-                merge.append(curr)
+                merge.append({'chunk': curr, 'metadata': self.text.get('metadata')})
                 curr = nxt_chunk
-        merge.append(curr)
+        merge.append({'chunk': curr, 'metadata': self.text.get('metadata')})
         return merge
+
+    def recursive_semantic_chunking(self, max_tokens: int = 1000, sim_threshold: float = 0.70) -> list[dict]:
+        """
+        Split text using recursive and semantic algorithms.
+        Args:
+            max_tokens: Maximum number of tokens for each chunk. Defaults to 1000.
+            sim_threshold: Desired cosine similarity threshold. Defaults to 0.70.
+        Returns:
+            List of chunks with their source.
+        """
+        recursed = self._recursive_splitter(max_tokens=max_tokens)
+        chunks = self._semantic_chunking(chunks=recursed, sim_threshold=sim_threshold, max_tokens=max_tokens)
+        return chunks

@@ -50,7 +50,7 @@ class RAGify:
             api_key=qdrant_api_key,
             collection_name=collection)
 
-    def load_document(self,filepath_or_buffer:str,chunk_size:int=200,overlap:int=20,batch:int=5,**kwargs) -> None:
+    def load_document(self,filepath_or_buffer:str,chunk_size:int=200,overlap:int=20,batch:int=5,**kwargs:str) -> None:
         """
         Load document, split into chunks, embed into dense and sparse vectors and upsert them into Qdrant collection.
         Args:
@@ -70,7 +70,7 @@ class RAGify:
         sparse_vectors = self.embedder.get_sparse_embeddings(chunks=splits,batch_size=batch)
         self.store.upsert_vectors(vectors=embedding,chunks=splits,sparse_vectors=sparse_vectors,batch_size=batch,kwargs=kwargs)
 
-    def ask(self, question:str,**kwargs) -> str:
+    def ask(self, question:str,**kwargs:str) -> str:
         """
         Generate an answer from LLM using provided question.
         Args:
@@ -80,7 +80,7 @@ class RAGify:
             The generated answer text
         """
         points = self.embedder.get_query_vector(question=question)
-        result = self.store.hybrid_search(query_vector=points, limit=20,query=question,kwargs=kwargs)
+        result = self.store.hybrid_search(query_vector=points, limit=20,query=question,**kwargs)
         context = '\n'.join(hit.payload['text'] for hit in result)
         answer = self.chat.generate_answer(context=context, question=question)
         return answer
