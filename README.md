@@ -1,9 +1,9 @@
 <h1 align="center">RAGify</h1>
 
-[![License:MIT](https://img.shields.io/badge/license-MIT-green.svg?style=plastic)](LICENSE)
-![Release Status](https://img.shields.io/badge/Release_Status-3--alpha-orange?style=plastic)
-![LLM](https://img.shields.io/badge/LLM-Gemini-8E75B2?style=plastic&logo=google&logoColor=white)
-![VectorDB](https://img.shields.io/badge/VectorDB-Qdrant-4515B3?style=plastic&logo=qdrant&logoColor=white)
+[![License:MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-default)](LICENSE)
+![Release Status](https://img.shields.io/badge/Release_Status-3--alpha-orange?style=flat-default)
+![LLM](https://img.shields.io/badge/LLM-Gemini-8E75B2?style=flat-defaultc&logo=google&logoColor=white)
+![VectorDB](https://img.shields.io/badge/VectorDB-Qdrant-4515B3?style=flat-default&logo=qdrant&logoColor=white)
 
 A lightweight Retrieval-Augmented-Generation (RAG) SDK for python.
 Quickly build document-powered chatbots and Q&A apps. Designed for local knowledge bases.

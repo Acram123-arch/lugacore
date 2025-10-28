@@ -68,7 +68,7 @@ class RAGify:
         splits = instance.get_chunks(chunk_size=chunk_size, chunk_overlap=overlap)
         embedding = self.embedder.get_embeddings(chunks=splits,batch_size=batch)
         sparse_vectors = self.embedder.get_sparse_embeddings(chunks=splits,batch_size=batch)
-        self.store.upsert_vectors(vectors=embedding,chunks=splits,sparse_vectors=sparse_vectors,batch_size=batch,kwargs=kwargs)
+        self.store.upsert_vectors(vectors=embedding,chunks=splits,sparse_vectors=sparse_vectors,batch_size=batch,**kwargs)
 
     def ask(self, question:str,**kwargs:str) -> str:
         """
