@@ -1,7 +1,7 @@
 from docx import Document
 from typing import BinaryIO, Optional
 import os
-from ragify.logger import logger
+from lugacore.logger import logger
 
 
 class DocumentLoader:

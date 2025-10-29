@@ -1,10 +1,10 @@
 import pytest
 from pytest_mock import MockFixture
-from ragify.embedings.embedding import GeminiEmbedder
-from ragify.loaders.docload import DocumentLoader
-from ragify.splitter.chunker import GenerateChunks
-from ragify.store.retriever import Retriever
-from ragify.chat.prompt import AskGemini
+from lugacore.embedings.embedding import GeminiEmbedder
+from lugacore.loaders.docload import DocumentLoader
+from lugacore.splitter.chunker import GenerateChunks
+from lugacore.store.retriever import Retriever
+from lugacore.chat.prompt import AskGemini
 @pytest.fixture
 def sample_doc_path():
     return 'C:/bot/Framework/tests/fixtures/sample.docx'

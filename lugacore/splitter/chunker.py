@@ -1,4 +1,4 @@
-from ragify.logger import logger
+from lugacore.logger import logger
 import re
 import numpy as np
 from fastembed import TextEmbedding

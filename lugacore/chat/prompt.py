@@ -1,5 +1,5 @@
 from google import genai
-from ragify.logger import logger
+from lugacore.logger import logger
 
 
 

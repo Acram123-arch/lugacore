@@ -2,7 +2,7 @@ from qdrant_client import QdrantClient,models
 from qdrant_client.http.models import PayloadSchemaType, Filter, FieldCondition, MatchValue
 import uuid
 from typing import Optional
-from ragify.logger import logger
+from lugacore.logger import logger
 from fastembed import SparseEmbedding,SparseTextEmbedding
 
 

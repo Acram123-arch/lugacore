@@ -1,7 +1,7 @@
 from typing import Optional
 from google import genai
 from google.genai import types
-from ragify.logger import logger
+from lugacore.logger import logger
 from fastembed import SparseTextEmbedding, SparseEmbedding
 
 
