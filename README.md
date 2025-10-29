@@ -7,10 +7,10 @@
 
 A lightweight, modular Retrieval-Augmented-Generation (RAG) system built from fundamental python libraries for efficient, verifiable Q&A.
 
-## **📘Overview**
+## **📘 Overview**
 This project is a RAG framework built without reliance on high-level orchestration libraries. it demonstrates a ground-up implementation of the key RAG components.
 
-## **✨Features**
+## **✨  Features**
 **Custom Document Processing**:
 * **Self-implemented Text Splitter**: Recursive,semantic text splitting with token awareness logic for optimal chunk boundaries.
 * **Custom Document Loader**: Direct .docx parsing via python-docx, preserving paragraphs.
@@ -31,7 +31,7 @@ This project is a RAG framework built without reliance on high-level orchestrati
 * 100% open and debuggable - designed for **learning**, **research**, and **low-level RAG experimentation**.
 
 
-## **🚀Installation & Quick Start**
+## **🚀  Installation & Quick Start**
 Follow these steps to install **LangCore** from PyPI and start using your RAG powered by Gemini.
 ### 1. Create project directory (if not already created)
 ```bash
@@ -78,7 +78,7 @@ rag.load_document(filepath_or_buffer="path/to/your/file.docx")
 response = rag.ask("What is physics?")
 print(response)
 ````
-## **🧩Planed Features**
+## **🧩  Planed Features**
 
 * Re-ranking.
 * Knowledge Graph
