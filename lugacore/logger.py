@@ -1,7 +1,7 @@
 import logging
 
 # create logger
-logger = logging.getLogger(name="RAGIFY")
+logger = logging.getLogger(name="LugaCore")
 
 logger.setLevel(level=logging.DEBUG)
 

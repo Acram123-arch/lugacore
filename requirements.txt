@@ -1,15 +1,8 @@
-fastapi
+
 python-dotenv==1.1.1
-httpx==0.28.1
-google-generativeai==0.8.5
 qdrant-client[qdrant]==1.15.1
 python-docx==1.2.0
-pyMuPDF
-pandas
-google-cloud-aiplatform==1.115.0
 google-genai==1.38.0
-protobuf==5.29.5
-pytest==8.4.2
-pytest-mock==3.15.1
 numpy==2.2.1
 fastembed==0.7.3
+protobuf==5.29.5

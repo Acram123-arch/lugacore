@@ -3,8 +3,8 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ragify"
-version = "0.1.0"
+name = "lugacore"
+version = "0.1.0a1"
 description = "A Naive RAG SDK using Gemini for embeddings, Qdrant for retrieval, and document loaders for building RAG piplines from scratch."
 readme = "README.md"
 authors = [
@@ -17,9 +17,7 @@ dependencies = [
     "google-genai",
     "qdrant-client",
     "python-docx",
-    "pandas",
     "python-dotenv",
-    "pytest",
     "fastembed",
     "numpy"
 
@@ -34,10 +32,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = 'https://github.com/Acram123-arch/ragify'
-Issues = "https://github.com/Acram123-arch/ragify/issues"
+Homepage = 'https://github.com/Acram123-arch/lugacore'
+Issues = "https://github.com/Acram123-arch/lugacore/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["ragify*"]
+include = ["lugacore*"]
 exclude = ["tests*"]

@@ -3,15 +3,6 @@ from lugacore.splitter import GenerateChunks
 from lugacore.embedings import GeminiEmbedder
 from lugacore.store import Retriever
 from lugacore.chat import AskGemini
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-
-GEMINI_API_KEY=os.getenv('GEMINI_API_KEY')
-QDRANT_URL = os.getenv('QDRANT_URL')
-QDRANT_API_KEy = os.getenv('QDRANT_API_KEY')
 
 
 class LugaCore:
@@ -19,9 +10,9 @@ class LugaCore:
     A class designed for Retrieval-Augmented Generation (RAG) operations.
     """
     def __init__(self,
-                 qdrant_url: str = QDRANT_URL,
-                 qdrant_api_key: str = QDRANT_API_KEy,
-                 gemini_api_key: str = GEMINI_API_KEY,
+                 qdrant_url: str,
+                 qdrant_api_key: str,
+                 gemini_api_key: str,
                  embedding_model: str = 'gemini-embedding-001',
                  vector_size: int = 768,
                  llm_model: str = 'gemini-2.5-flash',

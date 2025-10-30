@@ -11,7 +11,8 @@ class GeminiEmbedder:
                  embedding_model: str,
                  gemini_api_key: str,
                  vector_size: int = 768,
-                 sprs_embedding_md: str = 'prithivida/Splade_PP_en_v1'):
+                 sprs_embedding_md: str = 'prithivida/Splade_PP_en_v1',
+                 ):
         """
         Initialize the Embedder instance.
         Args:
