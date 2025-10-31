@@ -52,7 +52,7 @@ source virt/scripts/activate
 
 
 ````bash
- pip install lugacore
+ pip install lugacore==0.1.0a1
 ````
 ### 4. Verify Installation
 
