@@ -32,7 +32,7 @@ This project is a RAG framework built without reliance on high-level orchestrati
 
 
 ## **🚀  Installation & Quick Start**
-Follow these steps to install **LangCore** from PyPI and start using your RAG powered by Gemini.
+Follow these steps to install **LugaCore** from PyPI and start using your RAG powered by Gemini.
 ### 1. Create project directory (if not already created)
 ```bash
 # setup
