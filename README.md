@@ -28,7 +28,7 @@ This project is a RAG framework built without reliance on high-level orchestrati
 * **Conversation Flow**: Uses [Gemini chat SDK](https://ai.google.dev/gemini-api/docs/text-generation) for multi-turn conversations keeping track of user queries and RAG responses to improve relevance.
 
 **Modular & Transparent**
-* 100% open and debuggable - designed for **learning**, **research**, and **low-level RAG experimentation**.
+* Designed to be transparent and debuggable - designed for **learning**, **research**, and **low-level RAG experimentation**.
 
 
 ## **🚀  Installation & Quick Start**
@@ -78,7 +78,7 @@ rag.load_document(filepath_or_buffer="path/to/your/file.docx")
 response = rag.ask("What is physics?")
 print(response)
 ````
-## **🧩  Planed Features**
+## **🧩  Planned Features**
 
 * Re-ranking.
 * Knowledge Graph
